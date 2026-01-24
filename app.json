@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "healthvault-india",
+    "name": "HealthVault India",
     "slug": "healthvault-india",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,20 +10,53 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#00796b"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "HealthVault needs camera access to scan medical documents.",
+        "NSPhotoLibraryUsageDescription": "HealthVault needs gallery access to upload existing reports."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#00796b"
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.healthvault.india",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": false
+          }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow HealthVault to access your camera to scan documents.",
+          "photosPermission": "Allow HealthVault to access your photos to attach existing records."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d7aeb903-6ec3-4ed0-a415-9bc49249c25c"
+      }
+    },
+    "owner": "crazy88santhu"
   }
 }
