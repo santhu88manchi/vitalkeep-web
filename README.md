@@ -1,4 +1,4 @@
-# HealthVault India 🏥🇮🇳
+# VitalKeep 🏥🔒
 
 > Your offline-first personal health record locker
 
@@ -42,13 +42,14 @@ npx eas-cli build -p android --profile preview
 ## 📁 Project Structure
 
 ```
-healthvault-india/
+vitalkeep/
 ├── App.js                     # Main app (List, Camera, Viewer)
 ├── app.json                   # Expo config (Permissions)
 ├── eas.json                   # Build config
 ├── src/
 │   └── services/
-│       └── storage.js         # Local file system storage
+│       ├── storage.js         # Local file system storage
+│       └── encryption.js      # (Optional) Future encryption
 └── assets/                    # Icons
 ```
 

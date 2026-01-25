@@ -257,7 +257,7 @@ export default function App() {
 
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.appName}>🏥 HealthVault India</Text>
+        <Text style={styles.appName}>🏥 VitalKeep</Text>
         <Text style={styles.appSubtitle}>Secure • Offline • Local</Text>
       </View>
 

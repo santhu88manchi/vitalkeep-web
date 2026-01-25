@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "HealthVault India",
-    "slug": "healthvault-india",
+    "name": "VitalKeep",
+    "slug": "vitalkeep",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -15,8 +15,8 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "HealthVault needs camera access to scan medical documents.",
-        "NSPhotoLibraryUsageDescription": "HealthVault needs gallery access to upload existing reports."
+        "NSCameraUsageDescription": "VitalKeep needs camera access to scan medical documents.",
+        "NSPhotoLibraryUsageDescription": "VitalKeep needs gallery access to upload existing reports."
       }
     },
     "android": {
@@ -24,7 +24,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#00796b"
       },
-      "package": "com.healthvault.india",
+      "package": "com.vitalkeep.app",
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -47,8 +47,8 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Allow HealthVault to access your camera to scan documents.",
-          "photosPermission": "Allow HealthVault to access your photos to attach existing records."
+          "cameraPermission": "Allow VitalKeep to access your camera to scan documents.",
+          "photosPermission": "Allow VitalKeep to access your photos to attach existing records."
         }
       ]
     ],
