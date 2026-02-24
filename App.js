@@ -15,6 +15,8 @@ import {
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { initStorage, saveRecord, loadRecords, deleteRecord, clearAllData } from './src/services/storage';
+import LockScreen from './src/LockScreen';
+import SecureImage from './src/components/SecureImage';
 
 const CATEGORIES = [
   { id: 'prescription', name: '💊 Prescription', color: '#e3f2fd', text: '#1565c0' },
@@ -24,6 +26,7 @@ const CATEGORIES = [
 ];
 
 export default function App() {
+  const [isLocked, setIsLocked] = useState(true);
   const [records, setRecords] = useState([]);
   const [showAddModal, setShowAddModal] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
@@ -39,8 +42,17 @@ export default function App() {
 
   const initApp = async () => {
     await initStorage();
-    loadData();
+    if (!isLocked) {
+      loadData();
+    }
   };
+
+  // Load data only after unlock
+  useEffect(() => {
+    if (!isLocked) {
+      loadData();
+    }
+  }, [isLocked]);
 
   const loadData = async () => {
     const data = await loadRecords();
@@ -92,6 +104,7 @@ export default function App() {
       loadData();
       Alert.alert('Success', 'Record saved successfully');
     } catch (error) {
+      console.error(error);
       Alert.alert('Error', 'Failed to save record');
     }
   };
@@ -125,6 +138,10 @@ export default function App() {
   const filteredRecords = filter === 'all'
     ? records
     : records.filter(r => r.category === filter);
+
+  if (isLocked) {
+    return <LockScreen onUnlock={() => setIsLocked(false)} />;
+  }
 
   const AddRecordModal = () => (
     <Modal visible={showAddModal} animationType="slide">
@@ -225,7 +242,7 @@ export default function App() {
 
         {viewRecord && (
           <ScrollView>
-            <Image
+            <SecureImage
               source={{ uri: viewRecord.imageUri }}
               style={styles.fullImage}
               resizeMode="contain"
@@ -303,7 +320,7 @@ export default function App() {
               style={styles.card}
               onPress={() => setViewRecord(item)}
             >
-              <Image source={{ uri: item.imageUri }} style={styles.cardThumb} />
+              <SecureImage source={{ uri: item.imageUri }} style={styles.cardThumb} />
               <View style={styles.cardContent}>
                 <Text style={styles.cardTitle}>{item.title}</Text>
                 <Text style={styles.cardDoctor}>{item.doctor}</Text>
